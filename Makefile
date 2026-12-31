@@ -1,6 +1,7 @@
 CLAUDE_SKILLS_DIR := $(HOME)/.claude/skills
 REPO_SKILLS_DIR := $(CURDIR)/skills
 TELEMETRY_BIN := $(CURDIR)/telemetry/bin
+ZENSICAL_VERSION := 0.1.8
 
 .PHONY: install
 install:
@@ -39,3 +40,14 @@ purge-telemetry:
 .PHONY: telemetry-status
 telemetry-status:
 	@$(TELEMETRY_BIN)/status.sh
+
+# Builds the documentation site into site/. Why it is assembled first:
+# docs/internals/documentation-site.md.
+.PHONY: site
+site:
+	@rm -rf build/docs site
+	@mkdir -p build
+	@cp -r docs build/docs
+	@find build/docs -name '*.md' -exec sed -i -E 's#\]\(\.\./((\.\./)*CONTRIBUTING\.md)#](\1#g' {} +
+	@for page in README.md CONTRIBUTING.md; do sed 's#](docs/#](#g' $$page > build/docs/$$page; done
+	@uvx zensical@$(ZENSICAL_VERSION) build --clean --strict

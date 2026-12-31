@@ -4,6 +4,7 @@
 
 - `git` and `make` — the repo has no language runtime, no dependencies and no package manifest. `make install` is POSIX `sh` and GNU `make`.
 - [Claude Code](https://claude.com/claude-code), to run the skills you're editing.
+- Only to build the documentation site: [uv](https://docs.astral.sh/uv/).
 - Only if you're changing `telemetry/`: Docker with the Compose plugin, plus `jq` and `curl`. Nothing under `skills/` needs them.
 
 ## Set up
@@ -12,7 +13,9 @@ Clone the repo and run `make install` once — the same procedure as [installing
 
 ## Tests and linting
 
-There are none. There is no CI, and the repo's content is Markdown. Verification is running the skill you changed against a real project and reading its output.
+The skills have none. Verification is running the skill you changed against a real project and reading its output.
+
+For a change to the docs, run `make site`: CI does the same on every pull request. [The documentation site](docs/internals/documentation-site.md) covers what it checks.
 
 For a change to `telemetry/`, verification is `make enable-telemetry && make telemetry-status`, then starting a Claude Code session and confirming the numbers arrive. Note that mounted config files are not part of Compose's config hash, so editing `telemetry/otelcol/config.yaml` or `telemetry/loki/loki.yaml` needs `docker compose restart <service>` — `up -d` will report the container as already current. [The telemetry pipeline](docs/internals/telemetry-pipeline.md#failure-modes-worth-knowing) covers the other traps.
 
