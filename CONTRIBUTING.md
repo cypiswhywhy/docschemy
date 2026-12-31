@@ -13,7 +13,7 @@ Clone the repo and run `make install` once — the same procedure as [installing
 
 ## Tests and linting
 
-The skills have none. Verification is running the skill you changed against a real project and reading its output.
+`make test` tests the docs checker, `skills/docs-init/check.py`; it needs Python 3, and CI runs it on every pull request. The skills' instructions have no tests: run the skill you changed on a real project and read its output.
 
 For a change to the docs, run `make site`: CI does the same on every pull request. [The documentation site](docs/internals/documentation-site.md) covers what it checks.
 
@@ -31,7 +31,7 @@ For a change to `telemetry/`, verification is `make enable-telemetry && make tel
 2. Run `make install` to symlink it into `~/.claude/skills/`.
 3. Restart or reload Claude Code so it picks up the new skill.
 
-**Changing a skill:** edit the files under `skills/<skill-name>/` directly.
+**Changing a skill:** edit the files under `skills/<skill-name>/` directly. Rules shared by the docs skills go in `skills/docs-init/convention.md`, not in a `SKILL.md`.
 
 ```mermaid
 flowchart TD

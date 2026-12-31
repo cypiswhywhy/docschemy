@@ -1,6 +1,6 @@
 # 0004. Wrap Diátaxis in a fixed structural strategy
 
-- **Status**: Accepted
+- **Status**: Accepted; the one-mode-per-page rule is superseded by [0014](0014-one-short-page-per-subject.md)
 - **Date**: 2026-08-10
 
 ## Context

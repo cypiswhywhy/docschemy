@@ -11,7 +11,9 @@ docschemy/
 ├── CONTRIBUTING.md       # how to work on the skills
 ├── skills/
 │   └── <skill-name>/
-│       └── SKILL.md      # skill definition — see skill-format.md
+│       ├── SKILL.md      # skill definition — see skill-format.md
+│       └── …             # supporting files — see skill-catalog.md
+├── tests/                # tests for the docs checker
 ├── telemetry/            # the local monitoring stack — see telemetry-configuration.md
 │   ├── compose.yaml      # collector, Prometheus, Loki, Tempo, Grafana
 │   ├── bin/              # enable / disable / status scripts
@@ -20,7 +22,7 @@ docschemy/
 └── docs/                 # this documentation
     ├── usage/            # installing and running the skills
     ├── reference/        # these pages
-    ├── internals/        # architecture, convention, adrs/
+    ├── internals/        # architecture, adrs/
     └── assets/           # figures — dashboard screenshots; diagrams stay inline as Mermaid
 ```
 

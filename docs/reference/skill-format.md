@@ -19,9 +19,10 @@ Incrementally updates `docs/` after a change — …
 |---|---|---|
 | `name` | yes | Skill identifier. Matches the directory name, and is what the user types as `/<name>`. |
 | `description` | yes | One-line summary. Claude Code uses this — not the body — to decide when the skill is relevant, so it should name the situations that should trigger it. |
+| `argument-hint` | no | Shown while typing the command, as a reminder of what can follow it. `docs-html` uses it. |
 
 ## Directory contents
 
 `make install` symlinks the whole `skills/<skill-name>/` directory, so any supporting files placed beside `SKILL.md` are visible to Claude Code at the same path. `SKILL.md` itself is the only file the skill must have.
 
-Every skill in this repo is single-file; see [Skill catalog](skill-catalog.md).
+`docs-init` and `docs-html` ship supporting files; see [Skill catalog](skill-catalog.md#supporting-files).

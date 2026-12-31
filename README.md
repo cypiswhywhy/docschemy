@@ -1,6 +1,6 @@
 # docschemy
 
-A personal collection of [Claude Code](https://claude.com/claude-code) skills, kept in one repo and symlinked into every machine's `~/.claude/skills/`. The skills it currently ships generate, maintain and search project documentation in a fixed structure.
+A personal collection of [Claude Code](https://claude.com/claude-code) skills, kept in one repo and symlinked into every machine's `~/.claude/skills/`. The skills it currently ships create, maintain, search and present project documentation, with one short page per subject.
 
 It also ships an optional local telemetry stack, so Claude Code sessions across every project can be monitored without any data leaving the machine.
 
@@ -20,7 +20,7 @@ From a Claude Code session in any other project:
 /docs-init
 ```
 
-See [Usage](docs/usage/README.md) for running all four skills and choosing between them.
+Running all five skills and choosing between them: [Document a project with these skills](docs/usage/documenting-a-project.md). Everything that is documented: [the docs map](docs/README.md).
 
 ## Telemetry
 
@@ -40,7 +40,7 @@ Skill catalog, `SKILL.md` frontmatter, repo layout and Makefile targets — [Ref
 
 ## Internals
 
-How skills reach Claude Code, the documentation convention they encode, and the decisions behind both, for anyone working on this repo — [Internals](docs/internals/README.md).
+How skills reach Claude Code, and the decisions behind them, for anyone working on this repo — [Internals](docs/internals/README.md).
 
 ## Contributing
 

@@ -20,6 +20,11 @@ install:
 		fi; \
 	done
 
+# Tests the docs checker that the docs skills run.
+.PHONY: test
+test:
+	@python3 -m unittest discover -s tests -p 'test_*.py'
+
 # Local Claude Code telemetry. Brings up the observability stack and points
 # every project's Claude Code at it. See docs/usage/telemetry.md.
 .PHONY: enable-telemetry
