@@ -20,6 +20,7 @@ ADRs are append-only. Once accepted, a record is never edited and never deleted 
 | [0010](0010-shim-the-desktop-apps-bundled-cli.md) | Shim the desktop app's own CLI, and match both service names | Superseded by [0011](0011-leave-desktop-app-sessions-untagged.md) | 2026-09-08 |
 | [0011](0011-leave-desktop-app-sessions-untagged.md) | Leave desktop app sessions untagged rather than replace a file the app manages | Superseded by [0012](0012-tag-desktop-sessions-through-the-apps-env-vars.md) | 2026-09-08 |
 | [0012](0012-tag-desktop-sessions-through-the-apps-env-vars.md) | Tag desktop app sessions through the app's own environment variables | Accepted | 2026-09-09 |
+| [0013](0013-publish-the-docs-with-zensical.md) | Publish the docs as a website, built with Zensical | Accepted | 2026-12-31 |
 
 The first four were reconstructed from the commits and rationale that already existed in the repo, so their dates are the dates of the decisions, not of the records.
 

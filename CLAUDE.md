@@ -24,7 +24,11 @@ make disable-telemetry    # stop it, keep the data (purge-telemetry drops the da
 
 The telemetry stack under `telemetry/` is optional and self-contained — nothing in `skills/` reads it. It runs five containers on loopback and keeps all data local. Docs: [usage](docs/usage/telemetry.md), [configuration](docs/reference/telemetry-configuration.md), [design](docs/internals/telemetry-pipeline.md), [how desktop sessions get a project label](docs/internals/telemetry-desktop-sessions.md).
 
-There is no build, lint, or test step.
+```sh
+make site                 # build the docs website into site/, failing on broken links
+```
+
+How the docs get published: [the documentation site](docs/internals/documentation-site.md). The skills themselves have no build, lint, or test step.
 
 ## Working on skills
 

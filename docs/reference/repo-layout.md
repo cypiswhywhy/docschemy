@@ -2,7 +2,9 @@
 
 ```text
 docschemy/
-├── Makefile              # install + telemetry targets — see make-targets.md
+├── Makefile              # install, telemetry and site targets — see make-targets.md
+├── mkdocs.yml            # documentation site settings
+├── .github/workflows/    # builds and publishes the documentation site
 ├── CLAUDE.md             # repo guidance for Claude Code itself
 ├── README.md             # pitch + quickstart + links into docs/
 ├── CONTRIBUTING.md       # how to work on the skills

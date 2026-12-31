@@ -1,0 +1,34 @@
+site_name: Claude Code skills for documentation
+site_url: https://cypiswhywhy.github.io/docschemy/
+site_description: Claude Code skills that generate, update and search project documentation in a fixed Diátaxis-based structure, plus a local telemetry stack for Claude Code sessions.
+repo_url: https://github.com/cypiswhywhy/docschemy
+repo_name: cypiswhywhy/docschemy
+
+# Assembled by `make site`: docs/ plus the two root files.
+docs_dir: build/docs
+
+theme:
+  name: material
+  # System fonts, so readers' browsers don't call Google Fonts.
+  font: false
+  features:
+    - navigation.indexes
+    - navigation.top
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+
+markdown_extensions:
+  - toc:
+      permalink: true
+      # GitHub's heading anchors, so one #fragment works in both places.
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
