@@ -4,6 +4,7 @@
 docschemy/
 ├── Makefile              # install, telemetry and site targets — see make-targets.md
 ├── mkdocs.yml            # documentation site settings
+├── overrides/            # HTML added to every page of the site
 ├── .github/workflows/    # builds and publishes the documentation site
 ├── CLAUDE.md             # repo guidance for Claude Code itself
 ├── README.md             # pitch + quickstart + links into docs/

@@ -9,6 +9,7 @@ docs_dir: build/docs
 
 theme:
   name: material
+  custom_dir: overrides
   # System fonts, so readers' browsers don't call Google Fonts.
   font: false
   features:
