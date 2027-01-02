@@ -23,6 +23,6 @@ Incrementally updates `docs/` after a change — …
 
 ## Directory contents
 
-`make install` symlinks the whole `skills/<skill-name>/` directory, so any supporting files placed beside `SKILL.md` are visible to Claude Code at the same path. `SKILL.md` itself is the only file the skill must have.
+`make install` copies the whole `skills/<skill-name>/` directory, so any supporting files placed beside `SKILL.md` are installed with it. `SKILL.md` itself is the only file the skill must have.
 
 `docs-init` and `docs-html` ship supporting files; see [Skill catalog](skill-catalog.md#supporting-files).

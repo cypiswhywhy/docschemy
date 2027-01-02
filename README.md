@@ -1,6 +1,6 @@
 # docschemy
 
-A personal collection of [Claude Code](https://claude.com/claude-code) skills, kept in one repo and symlinked into every machine's `~/.claude/skills/`. The skills it currently ships create, maintain, search and present project documentation, with one short page per subject.
+A personal collection of [Claude Code](https://claude.com/claude-code) skills, kept in one repo and copied into every machine's `~/.claude/skills/`. The skills it currently ships create, maintain, search and present project documentation, with one short page per subject.
 
 It also ships an optional local telemetry stack, so Claude Code sessions across every project can be monitored without any data leaving the machine.
 

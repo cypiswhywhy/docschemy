@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-`docschemy` is the single source of truth for the user's personal Claude Code skills, shared across many unrelated projects. Each skill lives once under `skills/<name>/SKILL.md` and is symlinked (not copied) into `~/.claude/skills/<name>`, so editing a skill here immediately affects every project that uses it — no reinstall step.
+`docschemy` is the single source of truth for the user's personal Claude Code skills, shared across many unrelated projects. Each skill lives once under `skills/<name>/SKILL.md` and is copied into `~/.claude/skills/<name>` by `make install`. The copies work without this repo; an edit here reaches other projects only after the next `make install`.
 
 There is no application source code here; this repo *is* the skills + their docs, plus an optional local telemetry stack under `telemetry/` that the skills never touch.
 
@@ -14,7 +14,7 @@ There is no application source code here; this repo *is* the skills + their docs
 make install
 ```
 
-Symlinks every directory under `skills/` into `~/.claude/skills/`. It's idempotent: already-linked skills are reported as such, and it never clobbers a pre-existing non-symlinked path (skips with a warning instead — the conflict must be resolved manually).
+Copies every directory under `skills/` into `~/.claude/skills/` and reports each skill as `installed`, `updated`, `unchanged` or `SKIPPED`. It never overwrites a skill it didn't install, or a copy edited by hand — the conflict must be resolved manually.
 
 ```sh
 make enable-telemetry     # start the local telemetry stack, wire Claude Code to it
@@ -28,13 +28,13 @@ The telemetry stack under `telemetry/` is optional and self-contained — nothin
 make site                 # build the docs website into site/, failing on broken links
 ```
 
-How the docs get published: [the documentation site](docs/internals/documentation-site.md). `make test` tests the docs checker and the HTML template; the skills' instructions themselves have no build, lint, or test step.
+How the docs get published: [the documentation site](docs/internals/documentation-site.md). `make test` tests the installer, the docs checker and the HTML template; the skills' instructions themselves have no build, lint, or test step.
 
 ## Working on skills
 
 - A skill is a directory `skills/<skill-name>/` containing `SKILL.md` with YAML frontmatter (`name`, `description`) followed by plain-Markdown instructions. `description` is what Claude Code uses to decide when the skill is relevant, so keep it specific.
 - Adding a new skill: create the directory + `SKILL.md`, then `make install`, then restart/reload Claude Code to pick it up.
-- Editing an existing skill: just edit `skills/<skill-name>/SKILL.md` directly — because it's symlinked, no reinstall is needed.
+- Editing an existing skill: edit `skills/<skill-name>/SKILL.md` here, never the copy in `~/.claude/skills/`, then run `make install`.
 
 ## The docs-* skills
 

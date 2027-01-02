@@ -1,6 +1,6 @@
 # Install the skills
 
-Clone the repo somewhere permanent, then link the skills into Claude Code:
+Clone the repo, then copy the skills into Claude Code:
 
 ```sh
 git clone <this-repo> ~/devel/docschemy
@@ -8,28 +8,39 @@ cd ~/devel/docschemy
 make install
 ```
 
-`make install` symlinks every directory under `skills/` into `~/.claude/skills/`. The clone location matters: the symlinks point back at it, so moving or deleting the checkout breaks every installed skill. Re-run `make install` after moving it.
+`make install` copies every directory under `skills/` into `~/.claude/skills/`. The copies don't need the repo, so you can move or delete it afterwards.
+
+To update, run `git pull` and `make install` again. The output shows what changed:
+
+```text
+updated: docs-html
+unchanged: docs-init
+0 installed, 1 updated, 1 unchanged, 0 skipped
+```
 
 Restart or reload Claude Code afterwards so it indexes the new skills.
 
 ## What happens per skill
 
-`make install` decides one of three outcomes for each skill, and never overwrites a path it didn't create:
+`make install` never overwrites a skill it didn't install, or a copy you edited:
 
 ```mermaid
 flowchart TD
-    A["make install"] --> B{"~/.claude/skills/&lt;name&gt;<br/>already exists?"}
-    B -->|no| C["create symlink<br/>reports 'linked: &lt;name&gt;'"]
-    B -->|"yes — symlink into this repo"| D["leave it<br/>reports 'already linked: &lt;name&gt;'"]
-    B -->|"yes — anything else"| E["leave it<br/>reports 'SKIP: … remove it manually'"]
+    A["make install"] --> B{"~/.claude/skills/&lt;name&gt;"}
+    B -->|"doesn't exist"| C["copy it<br/>'installed'"]
+    B -->|"older copy, or a link to this repo"| D["replace it<br/>'updated'"]
+    B -->|"same as the repo"| E["leave it<br/>'unchanged'"]
+    B -->|"edited by hand, or from elsewhere"| F["leave it<br/>'SKIPPED' and the reason"]
 ```
 
 The target directory is created with `mkdir -p` if it doesn't exist yet.
 
 ## Troubleshooting
 
-**`SKIP: … already exists and is not linked to this repo`** — something else already owns that name: a hand-installed skill, or one from another source. Nothing is overwritten. Delete or rename the conflicting path yourself, then re-run `make install`.
+**`SKIPPED: … was not installed from this repo`** or **`… links somewhere else`** — another skill already owns that name. Delete or rename it, then re-run `make install`.
 
-**A skill doesn't show up in Claude Code** — reload the session. Claude Code indexes skills at startup, so a newly linked skill isn't visible to a session that was already running.
+**`SKIPPED: … was edited after install`** — the copy has changes the repo doesn't. Move them into `skills/<name>/` if you want to keep them, delete the copy, then re-run `make install`.
+
+**A skill doesn't show up in Claude Code** — reload the session. Claude Code indexes skills at startup, so a newly installed skill isn't visible to a session that was already running.
 
 **Installing somewhere other than `~/.claude/skills`** — override the path on the command line; see [Makefile targets](../reference/make-targets.md) for the variables.

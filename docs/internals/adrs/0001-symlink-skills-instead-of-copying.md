@@ -1,6 +1,6 @@
 # 0001. Symlink skills into `~/.claude/skills` instead of copying them
 
-- **Status**: Accepted
+- **Status**: Superseded by [0016](0016-copy-skills-instead-of-symlinking.md)
 - **Date**: 2026-07-07
 
 ## Context

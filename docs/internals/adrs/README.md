@@ -8,7 +8,7 @@ ADRs are append-only. Once accepted, a record is never edited and never deleted 
 
 | # | Title | Status | Date |
 |---|---|---|---|
-| [0001](0001-symlink-skills-instead-of-copying.md) | Symlink skills into `~/.claude/skills` instead of copying them | Accepted | 2026-07-07 |
+| [0001](0001-symlink-skills-instead-of-copying.md) | Symlink skills into `~/.claude/skills` instead of copying them | Superseded by [0016](0016-copy-skills-instead-of-symlinking.md) | 2026-07-07 |
 | [0002](0002-split-init-and-update-into-two-skills.md) | Split documentation work into two skills rather than one | Accepted | 2026-07-07 |
 | [0003](0003-diagrams-as-code-by-default.md) | Make diagrams-as-code the default, in every section | Accepted | 2026-07-23 |
 | [0004](0004-wrap-diataxis-in-a-fixed-structure.md) | Wrap Diátaxis in a fixed structural strategy | Accepted, one-mode-per-page rule superseded by [0014](0014-one-short-page-per-subject.md) | 2026-08-10 |
@@ -23,6 +23,7 @@ ADRs are append-only. Once accepted, a record is never edited and never deleted 
 | [0013](0013-publish-the-docs-with-zensical.md) | Publish the docs as a website, built with Zensical | Accepted | 2026-12-31 |
 | [0014](0014-one-short-page-per-subject.md) | Give each subject one short page, and map what is covered | Accepted | 2026-12-31 |
 | [0015](0015-html-pages-derived-from-the-docs.md) | Make HTML pages from the docs, with their own skill | Accepted | 2026-12-31 |
+| [0016](0016-copy-skills-instead-of-symlinking.md) | Copy skills into `~/.claude/skills` instead of symlinking them | Accepted | 2027-01-02 |
 
 The first four were reconstructed from the commits and rationale that already existed in the repo, so their dates are the dates of the decisions, not of the records.
 

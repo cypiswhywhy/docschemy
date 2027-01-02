@@ -5,22 +5,9 @@ ZENSICAL_VERSION := 0.1.8
 
 .PHONY: install
 install:
-	@mkdir -p "$(CLAUDE_SKILLS_DIR)"
-	@for skill in $(REPO_SKILLS_DIR)/*/; do \
-		name=$$(basename "$${skill%/}"); \
-		src="$${skill%/}"; \
-		target="$(CLAUDE_SKILLS_DIR)/$$name"; \
-		if [ -L "$$target" ] && [ "$$(readlink "$$target")" = "$$src" ]; then \
-			echo "already linked: $$name"; \
-		elif [ -e "$$target" ]; then \
-			echo "SKIP: $$target already exists and is not linked to this repo (remove it manually to relink)"; \
-		else \
-			ln -s "$$src" "$$target"; \
-			echo "linked: $$name -> $$target"; \
-		fi; \
-	done
+	@"$(CURDIR)/bin/install-skills.sh" "$(REPO_SKILLS_DIR)" "$(CLAUDE_SKILLS_DIR)"
 
-# Tests the docs checker that the docs skills run.
+# Tests the installer, the docs checker and the HTML template.
 .PHONY: test
 test:
 	@python3 -m unittest discover -s tests -p 'test_*.py'

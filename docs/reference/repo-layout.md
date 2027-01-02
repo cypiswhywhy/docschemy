@@ -9,11 +9,12 @@ docschemy/
 ├── CLAUDE.md             # repo guidance for Claude Code itself
 ├── README.md             # pitch + quickstart + links into docs/
 ├── CONTRIBUTING.md       # how to work on the skills
+├── bin/                  # the skill installer behind `make install`
 ├── skills/
 │   └── <skill-name>/
 │       ├── SKILL.md      # skill definition — see skill-format.md
 │       └── …             # supporting files — see skill-catalog.md
-├── tests/                # tests for the docs checker and the HTML template
+├── tests/                # tests for the installer, the docs checker and the HTML template
 ├── telemetry/            # the local monitoring stack — see telemetry-configuration.md
 │   ├── compose.yaml      # collector, Prometheus, Loki, Tempo, Grafana
 │   ├── bin/              # enable / disable / status scripts
