@@ -13,7 +13,7 @@ docschemy/
 │   └── <skill-name>/
 │       ├── SKILL.md      # skill definition — see skill-format.md
 │       └── …             # supporting files — see skill-catalog.md
-├── tests/                # tests for the docs checker
+├── tests/                # tests for the docs checker and the HTML template
 ├── telemetry/            # the local monitoring stack — see telemetry-configuration.md
 │   ├── compose.yaml      # collector, Prometheus, Loki, Tempo, Grafana
 │   ├── bin/              # enable / disable / status scripts

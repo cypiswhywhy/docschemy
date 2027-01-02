@@ -140,6 +140,12 @@ class DocsCheck(unittest.TestCase):
         self.html_page(sources="docs/usage/install.md src/importer.py")
         self.assertEqual((0, "0 errors, 0 warnings\n"), self.run_check())
 
+    def test_reports_a_contents_link_to_a_missing_screen(self):
+        self.html_page(body='<a href="#steps">Steps</a><section id="steps"></section>')
+        self.assertEqual(0, self.run_check()[0])
+        self.html_page(body='<a href="#gone">Steps</a><section id="steps"></section>')
+        self.assert_error("demo.html", "gone")
+
     def test_reports_missing_or_unknown_sources(self):
         self.html_page(sources="")
         self.assert_error("demo.html", "docs-sources")

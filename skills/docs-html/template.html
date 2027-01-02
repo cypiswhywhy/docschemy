@@ -7,108 +7,159 @@
 <!-- Root-relative paths of the docs pages and code files this was made from, separated by spaces. -->
 <meta name="docs-sources" content="{{docs/usage/subject.md}}">
 <style>
-/* Set these five from the product's own colours. */
+/* Set these five from the product's own colours. Everything else follows from them. */
 :root{
   --paper:#ffffff;   /* background */
   --ink:#14213d;     /* text, and the first and last screens */
-  --main:#00697a;    /* shapes, links, the part to look at */
+  --main:#00697a;    /* links, markers, the part to look at */
   --signal:#f2b134;  /* one highlight per screen, never for text on paper */
-  --tint:#e6f0f1;    /* quiet areas */
+  --tint:#f3f7f8;    /* quiet areas */
+
+  --main-soft:color-mix(in srgb,var(--main) 11%,var(--paper));
+  --signal-soft:color-mix(in srgb,var(--signal) 26%,var(--paper));
+  --muted:color-mix(in srgb,var(--ink) 72%,var(--paper));
+  --line:color-mix(in srgb,var(--ink) 14%,var(--paper));
+  --mono:ui-monospace,"Cascadia Code","SF Mono",Menlo,"DejaVu Sans Mono",monospace;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding:0}
-body{margin:0;background:var(--paper);color:var(--ink);
-  font:400 clamp(1.125rem,.75rem + 1.4vw,2.5rem)/1.4 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"DejaVu Sans",source-sans-pro,sans-serif}
-main>section{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(1.5rem,4vh,3rem);
-  padding:clamp(3rem,8vh,6rem) clamp(1.25rem,7vw,9rem)}
-main>section+section{border-top:1px solid var(--tint)}
-h1,h2,p,ol,ul,dl,dd,figure{margin:0}
-h1,h2{font-weight:600;line-height:1.1;letter-spacing:-.015em;text-wrap:balance;overflow-wrap:break-word}
-h1{font-size:clamp(2.5rem,1rem + 6vw,8rem);max-width:16ch}
-h2{font-size:clamp(1.9rem,1rem + 3.6vw,5.25rem);max-width:26ch}
-p{max-width:48ch}
+html{scroll-behavior:smooth}
+/* Reading size. To project the page, zoom the browser; don't raise these. */
+body{margin:0;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;
+  font:400 clamp(1.0625rem,1rem + .2vw,1.25rem)/1.55 "Avenir Next","Segoe UI Variable Text","Segoe UI",Inter,"Noto Sans",system-ui,sans-serif}
+/* A screen fills a laptop or a zoomed projector, and stays compact on a big monitor. */
+main>section{min-height:max(52vh,min(100vh,44rem));display:flex;flex-direction:column;justify-content:center;gap:2rem;
+  padding:clamp(3rem,8vh,5rem) max(clamp(1.25rem,5vw,4rem),(100% - 70rem)/2)}
+main>section+section:not(.solid){border-top:1px solid var(--line)}
+/* Words on the left, a tall visual on the right. Without it, the visual sits under the headline at full width. */
+main>section.split{display:grid;grid-template-columns:5fr 7fr;gap:2rem clamp(2rem,5vw,5rem);align-items:center;align-content:center}
+.words{display:grid;gap:1.25rem;justify-items:start}
+section>*,.words>*{min-width:0}
+/* Contents: beside the page on a wide window, left out on a narrow one. */
+.toc{display:none}
+@media (min-width:1100px){
+  body{display:grid;grid-template-columns:15.5rem minmax(0,1fr)}
+  .toc{display:block;position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:2rem 1rem;background:var(--tint);border-right:1px solid var(--line);font-size:.875rem;line-height:1.35}
+}
+.toc .name{margin:0 .75rem 1.75rem;font-size:1rem;font-weight:600;letter-spacing:-.01em}
+.toc .group{margin:1.5rem .75rem .4rem;font-size:.8125rem;color:var(--muted)}
+.toc ol{list-style:none;padding:0;display:grid;gap:1px}
+.toc a{display:flex;gap:.6rem;padding:.42rem .75rem;border-radius:6px;color:var(--ink);text-decoration:none}
+.toc a b{flex:none;width:.9rem;font-weight:400;font-variant-numeric:tabular-nums;color:var(--muted)}
+.toc a:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.toc a[aria-current],.toc a[aria-current] b{color:var(--main)}
+.toc a[aria-current]{background:color-mix(in srgb,var(--main) 12%,transparent);font-weight:600}
+main>section{scroll-margin-top:max(0px,(100vh - 44rem)/2)}
+.step{font-size:.9em;font-weight:600;color:var(--main);margin-bottom:-1.25rem}
+.words .step{margin-bottom:-.75rem}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0}
+h1,h2{font-weight:600;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:break-word}
+h1{font-size:clamp(2.25rem,1.6rem + 2vw,3.5rem);line-height:1.1;max-width:18ch}
+h2{font-size:clamp(1.625rem,1.3rem + 1vw,2.25rem);line-height:1.2;max-width:42ch}
+p{max-width:62ch;text-wrap:pretty}
 a{color:var(--main)}
-:focus-visible{outline:4px solid var(--signal);outline-offset:4px}
-code,kbd{font-family:ui-monospace,"Cascadia Code",Menlo,"DejaVu Sans Mono",monospace;font-size:.88em;background:var(--tint);padding:.1em .35em;border-radius:.25em;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:2px}
+code,kbd{font-family:var(--mono);font-size:.86em;background:var(--tint);padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere}
 
 /* First and last screens */
 .solid{background:var(--ink);color:var(--paper)}
+.solid p{color:color-mix(in srgb,var(--paper) 82%,var(--ink))}
 .solid a{color:var(--signal)}
-.solid code{color:var(--ink)}
+.solid code{background:color-mix(in srgb,var(--paper) 14%,var(--ink));color:var(--paper)}
+main>section.solid:last-child{min-height:52vh;gap:1.25rem}
 
 /* Flow: parts, and what passes between them. Turns vertical on a phone. */
 .flow{padding:0;list-style:none;display:flex;align-items:center}
-.flow .part{flex:1 1 0;min-height:clamp(6rem,24vh,16rem);display:grid;place-items:center;text-align:center;padding:1rem;font-weight:600;font-size:1.15em;line-height:1.2;background:var(--tint);border-radius:.4em}
-.flow .focus{background:var(--signal);color:var(--ink)}
-.flow .via{flex:.8 1 0;text-align:center;font-size:.8em;padding:0 .5rem}
-.flow .via::after{content:"";display:block;height:1.1em;margin:.25em 0 1.6em;background:var(--main);
-  clip-path:polygon(0 38%,calc(100% - 1em) 38%,calc(100% - 1em) 0,100% 50%,calc(100% - 1em) 100%,calc(100% - 1em) 62%,0 62%)}
+.flow .part{flex:1 1 0;min-height:6rem;display:grid;place-items:center;text-align:center;padding:1rem;font-weight:600;line-height:1.3;background:var(--tint);border:1px solid var(--line);border-radius:8px}
+.flow .focus{background:var(--signal-soft);border-color:var(--signal)}
+.flow .via{flex:.8 1 0;text-align:center;font-size:.85em;line-height:1.35;color:var(--muted);padding:0 .6rem}
+.flow .via::after{content:"";display:block;height:10px;margin:.4em 0 1.4em;background:var(--main);
+  clip-path:polygon(0 4px,calc(100% - 8px) 4px,calc(100% - 8px) 0,100% 5px,calc(100% - 8px) 10px,calc(100% - 8px) 6px,0 6px)}
 
-/* Picture: an inline SVG or a data: image, for shapes a flow can't show */
-.picture svg,.picture img{display:block;width:100%;height:auto;max-height:58vh}
+/* Picture: an inline SVG or a data: image, for shapes a flow can't show. Scrolls sideways on a phone. */
+.picture{overflow-x:auto}
+.picture svg,.picture img{display:block;width:100%;height:auto;max-height:62vh}
 
 /* Before and after */
-.compare{display:grid;grid-template-columns:1fr 1fr}
-.compare>div{padding:clamp(1.25rem,3vw,3rem);background:var(--tint)}
-.compare>div+div{background:var(--main);color:var(--paper)}
-.compare h3{margin:0 0 .75rem;font-size:1em;font-weight:600}
-.compare p{font-size:1.25em;line-height:1.3}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.compare>div{padding:clamp(1.25rem,2.5vw,2rem);background:var(--tint);border-radius:8px}
+.compare>div+div{background:var(--main-soft)}
+.compare h3{margin:0 0 .6rem;font-size:1.1em;font-weight:600}
+.compare ul{padding-left:1.1em;display:grid;gap:.35em}
 
 /* Steps: what to do, and what you should see */
-.steps{padding:0;list-style:none;counter-reset:step;display:grid;gap:1.25rem}
-.steps li{counter-increment:step;display:grid;grid-template-columns:3rem 1fr 1fr;gap:0 1.5rem;align-items:baseline;padding-bottom:1.25rem;border-bottom:2px solid var(--tint)}
-.steps li::before{content:counter(step);font-size:1.6em;font-weight:600;color:var(--main)}
-.steps .see{color:var(--main)}
+.steps{padding:0;list-style:none;counter-reset:step}
+.steps li{counter-increment:step;display:grid;grid-template-columns:2rem 1fr 1fr;gap:0 1.5rem;align-items:baseline;padding:1rem 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(step);font-weight:600;color:var(--main)}
+.steps .see{color:var(--muted)}
 
 /* Code: a real excerpt, and what it does */
-.code{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(1.25rem,3vw,3.5rem);align-items:center}
+.code{display:grid;grid-template-columns:2fr 1fr;gap:clamp(1.5rem,3vw,3rem);align-items:center}
 .code figure{min-width:0}
-.code figcaption{font-size:.7em;margin-bottom:.5rem;overflow-wrap:anywhere}
-.code pre{margin:0;padding:1.25em;background:var(--tint);border-radius:.4em;white-space:pre-wrap;font-size:.68em;line-height:1.5}
+.code figcaption{font-size:.8em;color:var(--muted);margin-bottom:.5rem;overflow-wrap:anywhere}
+.code pre{margin:0;padding:1.25rem 1.4rem;background:var(--tint);border:1px solid var(--line);border-radius:8px;white-space:pre-wrap;font-size:.875rem;line-height:1.7}
 .code pre code{padding:0;background:none;font-size:1em}
-.code mark{background:var(--signal);color:var(--ink);border-radius:.2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.code mark{background:var(--signal-soft);color:inherit;padding:.2em 0;box-shadow:0 2px 0 var(--signal);box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .code .say{display:grid;gap:1rem}
 
 /* Symptom and fix, or limit and consequence */
-.pairs{display:grid;gap:1.25rem}
-.pairs div{display:grid;grid-template-columns:1fr 1.4fr;gap:.25rem 2rem;padding-left:1.25rem;border-left:6px solid var(--signal)}
+.pairs div{display:grid;grid-template-columns:1fr 1.6fr;gap:.25rem 2rem;padding:1rem 0;border-top:1px solid var(--line)}
 .pairs dt{font-weight:600}
 
-details{max-width:60ch}
+details{max-width:62ch;font-size:.9em}
 summary{cursor:pointer;color:var(--main);font-weight:600}
-details>*+*{margin-top:.75rem}
+details>*+*{margin-top:.6rem;color:var(--muted)}
 
 @media (max-width:760px){
-  .compare,.code,.steps li,.pairs div{grid-template-columns:1fr}
-  .steps li{grid-template-columns:2.25rem 1fr}
+  main>section{min-height:0}
+  main>section.solid:first-child{min-height:80vh}
+  main>section.split,.compare,.code,.pairs div{grid-template-columns:1fr}
+  .code pre{white-space:pre;overflow-x:auto}
+  .steps li{grid-template-columns:1.25rem 1fr;gap:.25rem 1rem}
   .steps .see{grid-column:2}
   .flow{flex-direction:column;align-items:stretch}
-  .flow .part{flex:none;min-height:5rem}
-  .flow .via{display:flex;align-items:center;justify-content:center;gap:.75rem;padding:.6rem 0}
-  .flow .via::after{order:-1;width:1.1em;height:2.2em;margin:0;clip-path:polygon(38% 0,62% 0,62% 60%,100% 60%,50% 100%,0 60%,38% 60%)}
+  .flow .part{flex:none;min-height:4rem}
+  .flow .via{display:flex;align-items:center;justify-content:center;gap:.75rem;padding:.5rem 0}
+  .flow .via::after{order:-1;width:10px;height:2rem;margin:0;clip-path:polygon(4px 0,6px 0,6px calc(100% - 8px),10px calc(100% - 8px),5px 100%,0 calc(100% - 8px),4px calc(100% - 8px))}
+  .picture svg{min-width:40rem}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{
   @page{size:landscape;margin:0}
-  main>section{break-after:page;min-height:100vh;border:0!important}
-  .solid,.compare>div,.code pre,.code mark,.flow *,.flow ::after,.picture{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  body{display:block}
+  .toc{display:none}
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  main>section,main>section.solid:last-child{break-after:page;min-height:100vh;border:0!important}
 }
 </style>
 </head>
 <body>
+<!-- CONTENTS: two or three groups, each entry two to four plain words, in page order. Steps carry the
+     numbers they have in the overview picture and above their screens, in a <b>. -->
+<nav class="toc" aria-label="Contents">
+  <p class="name">{{Project name}}</p>
+  <p class="group">{{Overview}}</p>
+  <ol><li><a href="#short">{{Introduction}}</a></li><li><a href="#steps">{{The three steps}}</a></li></ol>
+  <p class="group">{{How it works}}</p>
+  <ol><li><a href="#first"><b>1</b> {{First step}}</a></li></ol>
+</nav>
 <main>
 
-<!-- OPENING: the one sentence to remember, then who this is for. -->
-<section class="solid">
-  <h1>{{The one sentence they should remember}}</h1>
-  <p>{{Who this is for, and what they will decide or be able to do}}</p>
+<!-- OPENING: the topic as a plain title, what the reader gets, and a small visual of the thing itself.
+     With nothing to show, drop "split", the "words" div and the figure. -->
+<section class="solid split" id="short">
+  <div class="words">
+    <h1>{{The topic in plain words: How a profile is made}}</h1>
+    <p>{{What the thing is, in one sentence. Then what this page shows, or what it asks them to decide}}</p>
+  </div>
+  <figure class="picture">{{inline SVG or HTML}}</figure>
 </section>
 
 <!-- FLOW: how it works. Three or four parts, one highlighted with class "focus".
-     For any other shape, use <figure class="picture"> with an inline <svg role="img" aria-label="...">,
-     text at least 30 units high in a 1200-wide viewBox, and check it on a phone. -->
-<section>
-  <h2>{{What the picture shows, as a sentence}}</h2>
+     For any other shape, use <figure class="picture"> with an inline <svg role="img" aria-label="...">:
+     a viewBox 1120 wide, or 620 in a split screen, with text 15 to 18 units high.
+     A visual that is taller than wide goes in <section class="split">, next to a "words" div. -->
+<section id="steps">
+  <h2>{{What the picture shows, as a sentence that is clear without the picture}}</h2>
   <ol class="flow">
     <li class="part">{{Part}}</li>
     <li class="via">{{what passes}}</li>
@@ -138,7 +189,8 @@ details>*+*{margin-top:.75rem}
 </section>
 
 <!-- CODE: explainers only. One stage of the example: the excerpt, then what it did to the data. -->
-<section>
+<section id="first">
+  <p class="step">{{1. First step, as in the contents}}</p>
   <h2>{{What happens at this stage, as a sentence}}</h2>
   <div class="code">
     <figure>
@@ -182,15 +234,32 @@ addEventListener("keydown", (event) => {
   if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
   const step = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 }[event.key];
   if (!step) return;
-  const current = screens.findLastIndex((s) => s.getBoundingClientRect().top <= innerHeight / 2);
-  const box = screens[current].getBoundingClientRect();
-  const moreToRead = step > 0 ? box.bottom > innerHeight + 2 : box.top < -2;
-  const target = screens[current + step];
-  if (moreToRead && box.height > innerHeight + 2) return;
-  if (!target) return;
+  const boxes = screens.map((s) => s.getBoundingClientRect());
+  const current = boxes.findLast((b) => b.top <= innerHeight / 2);
+  const moreToRead = step > 0 ? current.bottom > innerHeight + 2 : current.top < -2;
+  if (moreToRead && current.height > innerHeight + 2) return;
+  // Where the page rests for each screen: centred, or at the edge you reach first when it is taller than the window.
+  const end = document.documentElement.scrollHeight - innerHeight;
+  const rests = boxes.map((b) => {
+    const spare = innerHeight - b.height;
+    return Math.min(end, Math.max(0, scrollY + b.top - (spare >= 0 ? spare / 2 : step > 0 ? 0 : spare)));
+  });
+  const target = step > 0 ? rests.find((y) => y > scrollY + 2) : rests.findLast((y) => y < scrollY - 2);
+  if (target === undefined) return;
   event.preventDefault();
-  target.scrollIntoView({ block: step > 0 || target.offsetHeight <= innerHeight + 2 ? "start" : "end" });
+  scrollTo({ top: target });
 });
+
+// Mark the screen being read in the contents.
+const links = [...document.querySelectorAll(".toc a")];
+function markCurrent() {
+  const passed = screens.filter((s) => s.getBoundingClientRect().top <= innerHeight / 2);
+  const here = passed.map((s) => links.find((a) => a.hash === "#" + s.id)).findLast(Boolean);
+  for (const a of links) a === here ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+}
+addEventListener("scroll", markCurrent, { passive: true });
+addEventListener("resize", markCurrent);
+markCurrent();
 </script>
 </body>
 </html>

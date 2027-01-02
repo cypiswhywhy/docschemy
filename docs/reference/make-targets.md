@@ -2,7 +2,7 @@
 
 `install` publishes the skills; the `telemetry` targets manage the local
 monitoring stack and are independent of it. `site` builds these docs as a
-website, and `test` tests the docs checker.
+website, and `test` tests the docs checker and the HTML template.
 
 | Target | Effect |
 |---|---|
@@ -11,7 +11,7 @@ website, and `test` tests the docs checker.
 | `disable-telemetry` | Stops the stack and removes the settings, the tagging shim and the `PATH` entries it added. Keeps collected data. |
 | `purge-telemetry` | The same, and deletes the data volumes. |
 | `telemetry-status` | Reports whether telemetry is being collected — endpoints, receipts, events stored and disk headroom — not just whether containers run. |
-| `test` | Runs the tests of `skills/docs-init/check.py`. Needs Python 3. |
+| `test` | Runs the tests of `skills/docs-init/check.py` and of the type sizes in `skills/docs-html/template.html`. Needs Python 3. |
 | `site` | Builds the [documentation site](../internals/documentation-site.md) into `site/`, failing on any broken link. Needs [uv](https://docs.astral.sh/uv/). |
 
 ## Variables

@@ -28,7 +28,7 @@ The telemetry stack under `telemetry/` is optional and self-contained — nothin
 make site                 # build the docs website into site/, failing on broken links
 ```
 
-How the docs get published: [the documentation site](docs/internals/documentation-site.md). `make test` tests the docs checker; the skills' instructions themselves have no build, lint, or test step.
+How the docs get published: [the documentation site](docs/internals/documentation-site.md). `make test` tests the docs checker and the HTML template; the skills' instructions themselves have no build, lint, or test step.
 
 ## Working on skills
 

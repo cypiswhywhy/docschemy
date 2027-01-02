@@ -133,6 +133,10 @@ def main(root):
             errors.append(f"{path}: loads {next(filter(None, match.groups()))}; put it inside the file")
         for left in re.findall(r"\{\{.*?\}\}", html):
             errors.append(f"{path}: template text left in: {left}")
+        ids = set(re.findall(r"\bid=[\"']([^\"']+)", html))
+        for anchor in re.findall(r"href=[\"']#([^\"']+)", html):
+            if anchor not in ids:
+                errors.append(f"{path}: no element with id {anchor}")
         meta = re.search(r"<meta\s+name=[\"']docs-sources[\"']\s+content=[\"']([^\"']+)", html)
         if not meta:
             errors.append(f"{path}: no docs-sources meta tag naming the files it was made from")

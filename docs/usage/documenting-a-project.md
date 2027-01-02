@@ -60,7 +60,7 @@ You get an answer with the page it came from, or a clear statement that the docs
 
 The text after the command sets the focus. The first example gives a page only about how content moves through that project. You can add the audience, length, language, and what to stress or skip; the skill chooses the rest and tells you what it chose.
 
-The result is one file in `docs/html/` that works offline. Open it in a browser and move with the arrow keys, or send it to someone to read alone. A briefing leads to a decision, a training has steps and exercises, and an explainer follows one real example through the code. When its sources change, `/docs-update` corrects it or tells you to redo it.
+The result is one file in `docs/html/` that works offline. Open it in a browser and move with the arrow keys or the contents list, or send it to someone to read alone. On a projector, zoom the browser to about 150%. A briefing leads to a decision, a training has steps and exercises, and an explainer follows one real example through the code. When its sources change, `/docs-update` corrects it or tells you to redo it.
 
 ## When it goes wrong
 
